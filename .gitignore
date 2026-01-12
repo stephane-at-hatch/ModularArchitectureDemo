@@ -1,0 +1,46 @@
+# Xcode user data
+xcuserdata/
+*.xcuserdata/
+
+# Build products
+build/
+DerivedData/
+*.build/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Packages/
+Package.resolved
+
+# CocoaPods (if used)
+Pods/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Code coverage
+*.gcno
+*.gcda
+*.profraw
+*.profdata
+
+# OS files
+.DS_Store
+*.swp
+*~
+
+# IDE
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+.idea/
+
+# Archives
+*.xcarchive
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
