@@ -1,13 +1,18 @@
+import Logger
 import ModularDependencyContainer
 import TestClient
 
+struct SomeObject { }
+
 extension ScreenD {
-    @DependencyRequirements([])
+    @DependencyRequirements([],
+    inputs: [
+        InputRequirement(LoggerConfiguration.self)
+    ])
     public struct Dependencies: DependencyRequirements {
         public static func registerDependencies(in builder: inout DependencyBuilder<Self>) {
-            try! builder.registerSingleton(TestClientProtocol.self, key: TestClientKey.testClient) { _ in
-                TestClient()
-            }
+            let loggerConfiguration = LoggerConfiguration(domain: "ScreenD")
+            builder.provideInput(LoggerConfiguration.self, loggerConfiguration)
         }
     }
 }

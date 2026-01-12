@@ -223,22 +223,47 @@ public struct DependencyRequirementsMacro: MemberMacro {
             }
 
             let propertyType = isOptional ? "\(valueType)?" : valueType
-            let tryOperator = isOptional ? "try?" : "try!"
 
-            if let keyExpr {
-                accessorsBody += """
-                var \(propertyName): \(propertyType) {
-                    \(tryOperator) container.resolve(\(typeExpr), key: \(keyExpr))
+            if isOptional {
+                // Optional dependencies use try? with direct return
+                if let keyExpr {
+                    accessorsBody += """
+                    var \(propertyName): \(propertyType) {
+                        try? container.resolve(\(typeExpr), key: \(keyExpr))
+                    }
+
+                    """
+                } else {
+                    accessorsBody += """
+                    var \(propertyName): \(propertyType) {
+                        try? container.resolve(\(typeExpr))
+                    }
+
+                    """
                 }
-
-                """
             } else {
-                accessorsBody += """
-                var \(propertyName): \(propertyType) {
-                    \(tryOperator) container.resolve(\(typeExpr))
-                }
+                // Required dependencies use guard let + preconditionFailure for better error messages
+                if let keyExpr {
+                    accessorsBody += """
+                    var \(propertyName): \(propertyType) {
+                        guard let \(propertyName) = try? container.resolve(\(typeExpr), key: \(keyExpr)) else {
+                            preconditionFailure("Could not resolve dependency \(valueType) with key \(keyExpr)")
+                        }
+                        return \(propertyName)
+                    }
 
-                """
+                    """
+                } else {
+                    accessorsBody += """
+                    var \(propertyName): \(propertyType) {
+                        guard let \(propertyName) = try? container.resolve(\(typeExpr)) else {
+                            preconditionFailure("Could not resolve dependency \(valueType)")
+                        }
+                        return \(propertyName)
+                    }
+
+                    """
+                }
             }
         }
         
@@ -259,7 +284,10 @@ public struct DependencyRequirementsMacro: MemberMacro {
             
             accessorsBody += """
             var \(propertyName): \(valueType) {
-                try! container.resolveInput(\(typeExpr))
+                guard let \(propertyName) = try? container.resolveInput(\(typeExpr)) else {
+                    preconditionFailure("Could not resolve input \(valueType)")
+                }
+                return \(propertyName)
             }
 
             """
