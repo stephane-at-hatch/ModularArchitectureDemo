@@ -4,7 +4,7 @@ import SwiftUI
 
 // MARK: - Destination-Specific ViewModels
 
-// MARK: - Public Destination ViewModels
+// MARK: - Destination ViewModels
 
 extension ScreenA {
 

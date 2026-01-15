@@ -5,14 +5,14 @@ import TestClient
 
 /// RootView - bridges ViewModel to View
 /// Owns the ViewModel, dispatches Actions to ViewModel methods
-public struct ScreenBRootView: View {
+struct ScreenBRootView: View {
     @State private var viewModel: ScreenBViewModel
 
-    public init(viewModel: ScreenBViewModel) {
+    init(viewModel: ScreenBViewModel) {
         self._viewModel = State(initialValue: viewModel)
     }
     
-    public var body: some View {
+    var body: some View {
         ScreenBView(
             state: viewModel.viewState,
             onAction: { action in

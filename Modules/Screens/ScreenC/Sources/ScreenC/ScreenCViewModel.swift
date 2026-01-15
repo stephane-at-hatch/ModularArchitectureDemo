@@ -3,10 +3,10 @@ import SwiftUI
 
 /// ViewModel for ScreenC
 /// Uses computed ViewState pattern (DreamState default)
-/// Private domain state, public computed viewState
+/// Private domain state, computed viewState
 @MainActor
 @Observable
-public final class ScreenCViewModel {
+final class ScreenCViewModel {
     // MARK: - Private Domain State
     
     private var isLoading = false
@@ -14,7 +14,7 @@ public final class ScreenCViewModel {
     
     // MARK: - Computed ViewState (automatically updates when domain state changes)
     
-    public var viewState: ScreenCViewState {
+    var viewState: ScreenCViewState {
         ScreenCViewState(
             title: "ScreenC",
             isLoading: isLoading,
@@ -24,11 +24,11 @@ public final class ScreenCViewModel {
     
     // MARK: - Init
     
-    public init() {}
+    init() {}
     
-    // MARK: - Public Methods (called by RootView in response to Actions)
+    // MARK: - Methods (called by RootView in response to Actions)
     
-    public func loadData() async {
+    func loadData() async {
         isLoading = true
         errorMessage = nil
         
@@ -42,7 +42,7 @@ public final class ScreenCViewModel {
         isLoading = false
     }
     
-    public func dismissError() {
+    func dismissError() {
         errorMessage = nil
     }
 }

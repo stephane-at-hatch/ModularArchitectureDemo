@@ -4,10 +4,10 @@ import ScreenDViews
 
 /// ViewModel for ScreenD
 /// Uses computed ViewState pattern (DreamState default)
-/// Private domain state, public computed viewState
+/// Private domain state, computed viewState
 @MainActor
 @Observable
-public final class ScreenDViewModel {
+final class ScreenDViewModel {
     // MARK: - Private Domain State
     
     private var isLoading = false
@@ -15,7 +15,7 @@ public final class ScreenDViewModel {
     
     // MARK: - Computed ViewState (automatically updates when domain state changes)
     
-    public var viewState: ScreenDViewState {
+    var viewState: ScreenDViewState {
         ScreenDViewState(
             title: "ScreenD",
             isLoading: isLoading,
@@ -25,11 +25,11 @@ public final class ScreenDViewModel {
     
     // MARK: - Init
     
-    public init() {}
+    init() {}
     
-    // MARK: - Public Methods (called by RootView in response to Actions)
+    // MARK: - Methods (called by RootView in response to Actions)
     
-    public func loadData() async {
+    func loadData() async {
         isLoading = true
         errorMessage = nil
         
@@ -43,7 +43,7 @@ public final class ScreenDViewModel {
         isLoading = false
     }
     
-    public func dismissError() {
+    func dismissError() {
         errorMessage = nil
     }
 }

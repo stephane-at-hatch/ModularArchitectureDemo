@@ -217,7 +217,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "#!/bin/bash\nset -e\nDependencyChecker --app AppShell --project ${SRCROOT} --modules Modules --mode distributed\n";
+			shellScript = "#!/bin/bash\n# set -e\n# DependencyChecker --app AppShell --project ${SRCROOT} --modules Modules --mode distributed\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

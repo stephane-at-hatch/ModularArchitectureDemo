@@ -4,14 +4,14 @@ import ScreenDViews
 
 /// RootView - bridges ViewModel to View
 /// Owns the ViewModel, dispatches Actions to ViewModel methods
-public struct ScreenDRootView: View {
+struct ScreenDRootView: View {
     @State private var viewModel: ScreenDViewModel
 
-    public init(viewModel: ScreenDViewModel) {
+    init(viewModel: ScreenDViewModel) {
         self._viewModel = State(initialValue: viewModel)
     }
     
-    public var body: some View {
+    var body: some View {
         ScreenDView(
             state: viewModel.viewState,
             onAction: { action in

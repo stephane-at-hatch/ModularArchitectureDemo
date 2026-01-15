@@ -6,16 +6,16 @@ import ScreenC
 import ScreenD
 
 /// RootView - bridges ViewModel to View and provides screen implementations
-public struct TabCoordinatorRootView: View {
+struct TabCoordinatorRootView: View {
     @State private var viewModel: TabCoordinatorViewModel
     
-    public init(
+    init(
         viewModel: TabCoordinatorViewModel
     ) {
         self._viewModel = State(initialValue: viewModel)
     }
     
-    public var body: some View {
+    var body: some View {
         NavigationTabView(
             selectedTab: $viewModel.currentTab,
             rootClient: viewModel.navigationClient,

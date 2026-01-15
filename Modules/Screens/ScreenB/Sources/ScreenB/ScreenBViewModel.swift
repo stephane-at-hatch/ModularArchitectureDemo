@@ -5,10 +5,10 @@ import ScreenBViews
 
 /// ViewModel for ScreenB
 /// Uses computed ViewState pattern (DreamState default)
-/// Private domain state, public computed viewState
+/// Private domain state, computed viewState
 @MainActor
 @Observable
-public final class ScreenBViewModel {
+final class ScreenBViewModel {
     // MARK: - Private Dependencies
     
     private let testClient: TestClientProtocol
@@ -21,7 +21,7 @@ public final class ScreenBViewModel {
     
     // MARK: - Computed ViewState (automatically updates when domain state changes)
     
-    public var viewState: ScreenBViewState {
+    var viewState: ScreenBViewState {
         ScreenBViewState(
             items: items.map { domainItem in
                 ScreenBViewState.ItemState(
@@ -37,13 +37,15 @@ public final class ScreenBViewModel {
     
     // MARK: - Init
     
-    public init(testClient: TestClientProtocol) {
+    init(
+        testClient: TestClientProtocol
+    ) {
         self.testClient = testClient
     }
     
-    // MARK: - Public Methods (called by RootView in response to Actions)
+    // MARK: - Methods (called by RootView in response to Actions)
     
-    public func loadItems() async {
+    func loadItems() async {
         isLoading = true
         errorMessage = nil
         
@@ -58,7 +60,7 @@ public final class ScreenBViewModel {
         isLoading = false
     }
     
-    public func addItem() async {
+    func addItem() async {
         let newItem = TestClientData(
             id: UUID().uuidString,
             title: "New Item \(items.count + 1)"
@@ -72,7 +74,7 @@ public final class ScreenBViewModel {
         }
     }
     
-    public func selectItem(id: String) {
+    func selectItem(id: String) {
         // Handle item selection - could navigate, show detail, etc.
         print("Selected item: \(id)")
     }

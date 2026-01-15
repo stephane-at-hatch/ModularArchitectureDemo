@@ -12,7 +12,7 @@ enum Tab {
 
 @MainActor
 @Observable
-public final class TabCoordinatorViewModel {
+final class TabCoordinatorViewModel {
 
     // MARK: - Dependencies
 
@@ -26,7 +26,7 @@ public final class TabCoordinatorViewModel {
     
     // MARK: - Init
 
-    public init(
+    init(
         navigationClient: NavigationClient<RootDestination>? = nil,
         destinationBuilder: TabCoordinator.DestinationBuilder<TabCoordinator.DestinationView>
     ) {
@@ -36,19 +36,19 @@ public final class TabCoordinatorViewModel {
     
     // MARK: - Navigation Methods
     
-    public func navigateToFirstTab() {
+    func navigateToFirstTab() {
         currentTab = .first
     }
     
-    public func navigateToSecondTab() {
+    func navigateToSecondTab() {
         currentTab = .second
     }
 
-    public func navigateToThirdTab() {
+    func navigateToThirdTab() {
         currentTab = .third
     }
 
-    public func handleDeepLink(_ url: URL) {
+    func handleDeepLink(_ url: URL) {
         // TODO: Parse URL and navigate accordingly
     }
 }
